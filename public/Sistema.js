@@ -1,46 +1,47 @@
-const taskInput = document.getElementById('task-input');
-const addBtn = document.getElementById('add-btn');
-const pendingList = document.getElementById('pending-list');
-const completedList = document.getElementById('completed-list');
-const deleteBtn = document.getElementById('delete-btn');
+// Referencias a elementos del DOM con nombres descriptivos
+const inputNuevaTarea = document.getElementById('task-input');
+const botonAgregarTarea = document.getElementById('add-btn');
+const contenedorTareasPendientes = document.getElementById('pending-list');
+const contenedorTareasCompletadas = document.getElementById('completed-list');
+const botonEliminarCompletadas = document.getElementById('delete-btn');
 
 // Función para crear y agregar una tarea
-addBtn.addEventListener('click', () => {
-    const text = taskInput.value.trim();
+botonAgregarTarea.addEventListener('click', () => {
+    const contenidoTarea = inputNuevaTarea.value.trim();
     
-    if (text !== "") {
-        const div = document.createElement('div');
-        const checkbox = document.createElement('input');
-        const span = document.createElement('span');
+    if (contenidoTarea !== "") {
+        const itemTarea = document.createElement('div');
+        const selectorCompletado = document.createElement('input');
+        const etiquetaTexto = document.createElement('span');
 
-        checkbox.type = 'checkbox';
-        span.textContent = text;
+        selectorCompletado.type = 'checkbox';
+        etiquetaTexto.textContent = contenidoTarea;
 
-        div.appendChild(checkbox);
-        div.appendChild(span);
+        itemTarea.appendChild(selectorCompletado);
+        itemTarea.appendChild(etiquetaTexto);
 
         // Evento para mover la tarea entre listas
-        checkbox.addEventListener('change', () => {
-            if (checkbox.checked) {
-                completedList.appendChild(div);
+        selectorCompletado.addEventListener('change', () => {
+            if (selectorCompletado.checked) {
+                contenedorTareasCompletadas.appendChild(itemTarea);
             } else {
-                pendingList.appendChild(div);
+                contenedorTareasPendientes.appendChild(itemTarea);
             }
         });
 
-        pendingList.appendChild(div);
-        taskInput.value = ""; // Limpiar el input
+        contenedorTareasPendientes.appendChild(itemTarea);
+        inputNuevaTarea.value = ""; // Limpiar el input
     }
 });
 
 // Función para eliminar las tareas de la lista de "Realizadas"
-deleteBtn.addEventListener('click', () => {
-    const tasksInCompleted = completedList.querySelectorAll('div');
+botonEliminarCompletadas.addEventListener('click', () => {
+    const listaDeTareasHechas = contenedorTareasCompletadas.querySelectorAll('div');
     
-    tasksInCompleted.forEach(taskDiv => {
-        const check = taskDiv.querySelector('input');
-        if (check.checked) {
-            taskDiv.remove();
+    listaDeTareasHechas.forEach(itemTarea => {
+        const checkboxInterno = itemTarea.querySelector('input');
+        if (checkboxInterno.checked) {
+            itemTarea.remove();
         }
     });
 });
