@@ -3,9 +3,8 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
-// Esta línea es la "magia": sirve todo lo que esté en la carpeta 'public'
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });

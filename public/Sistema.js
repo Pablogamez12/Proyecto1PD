@@ -10,6 +10,16 @@ botonAgregarTarea.addEventListener('click', () => {
     const contenidoTarea = inputNuevaTarea.value.trim();
     
     if (contenidoTarea !== "") {
+
+        // Verificar si la tarea ya existe en cualquiera de las dos listas
+        const tareasExistentes = document.querySelectorAll('#pending-list span, #completed-list span');
+        const tareaYaExiste = Array.from(tareasExistentes).some(etiqueta => etiqueta.textContent === contenidoTarea);
+
+        if (tareaYaExiste) {
+            alert("La tarea ya existe");
+            return;
+        }
+
         const itemTarea = document.createElement('div');
         const selectorCompletado = document.createElement('input');
         const etiquetaTexto = document.createElement('span');
@@ -31,6 +41,9 @@ botonAgregarTarea.addEventListener('click', () => {
 
         contenedorTareasPendientes.appendChild(itemTarea);
         inputNuevaTarea.value = ""; // Limpiar el input
+
+    } else {
+        alert("Por favor escribe una tarea antes de agregar");
     }
 });
 
