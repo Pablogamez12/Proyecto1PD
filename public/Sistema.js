@@ -41,7 +41,7 @@ botonAgregarTarea.addEventListener('click', () => {
 
         contenedorTareasPendientes.appendChild(itemTarea);
         inputNuevaTarea.value = ""; // Limpiar el input
-
+/////Condicional para verificar que no este vacia la tarea
     } else {
         alert("Por favor escribe una tarea antes de agregar");
     }
